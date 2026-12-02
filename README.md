@@ -2,8 +2,8 @@
 
 把 **Magpie 资源库里配置的 MCP 服务器**转发给**多个小智 AI 设备**使用。
 
-> **源码**：https://github.com/hbyangfan84/magpie-xiaozhi-bridge
-> **文档**：https://usemagpie.ai/docs/zh/plugins · https://docs.xiaozhi.me/zh/mcp/quickstart.html
+> **源码**：[github.com/hbyangfan84/magpie-xiaozhi-bridge](https://github.com/hbyangfan84/magpie-xiaozhi-bridge)
+> **文档**：[Magpie 插件文档](https://usemagpie.ai/docs/zh/plugins) · [小智 MCP 文档](https://docs.xiaozhi.me/zh/mcp/quickstart.html)
 > **许可**：GPL-3.0-or-later（详见 [LICENSE](LICENSE)）
 
 Magpie 自带 MCP 路由，会把资源库里的 MCP 服务器聚合到一个 Streamable HTTP 端点（`/mcp/magpie/hub`）。小智侧用 WebSocket 接收 MCP JSON-RPC 消息。这个插件就是两者之间的桥：
