@@ -1,6 +1,6 @@
 {
   "name": "magpie-xiaozhi-bridge",
-  "version": "0.5.7",
+  "version": "0.5.8",
   "description": "小智 MCP 桥接 / XiaoZhi MCP bridge: forward Magpie MCP servers to XiaoZhi AI devices",
   "homepage": "https://github.com/hbyangfan84/magpie-xiaozhi-bridge",
   "bugs": {
@@ -29,7 +29,7 @@
     "opencode",
     "opencode-plugin"
   ],
-  "license": "GPL-3.0-or-later",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/hbyangfan84/magpie-xiaozhi-bridge.git"

@@ -4,7 +4,7 @@
 
 > **源码**：[github.com/hbyangfan84/magpie-xiaozhi-bridge](https://github.com/hbyangfan84/magpie-xiaozhi-bridge)
 > **文档**：[Magpie 插件文档](https://usemagpie.ai/docs/zh/plugins) · [小智 MCP 文档](https://docs.xiaozhi.me/zh/mcp/quickstart.html)
-> **许可**：GPL-3.0-or-later（详见 [LICENSE](LICENSE)）
+> **许可**：MIT（详见 [LICENSE](LICENSE)）
 
 Magpie 自带 MCP 路由，会把资源库里的 MCP 服务器聚合到一个 Streamable HTTP 端点（`/mcp/magpie/hub`）。小智侧用 WebSocket 接收 MCP JSON-RPC 消息。这个插件就是两者之间的桥：
 
@@ -205,9 +205,9 @@ bun test
 
 ## 许可证
 
-**GPL-3.0-or-later**。本项目是自由软件：你可以按自由软件基金会发布的 GNU 通用公共许可证第 3 版（或任何更新版本）的条款重新分发和/或修改它。本项目按「原样」提供，不作任何担保。详见 [LICENSE](LICENSE)。
+**MIT**。你可以自由使用、复制、修改、合并、发布、分发、再许可和/或出售本软件的副本，唯一要求是在所有副本或重要部分中保留版权声明和本许可声明。软件按「原样」提供，不作任何担保。详见 [LICENSE](LICENSE)。
 
-> 注意：GPL 的「传染性」只作用于**分发**——把本插件的代码或衍生作品分发给别人时，必须同样以 GPL-3.0 开源。普通用户安装使用、以及通过 Magpie 进程内加载调用，不构成分发，不会传染 Magpie 本身或你的其他项目。
+> MIT 不要求衍生作品同样开源——可以把本插件用于闭源项目，只需保留版权和许可声明。
 
 ## 已知限制
 
