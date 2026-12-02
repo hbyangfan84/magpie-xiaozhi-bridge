@@ -1,0 +1,227 @@
+/* 风格与设置面板一致：紧凑 grid + 圆角卡片，全部用 magpie 主题变量 */
+:where(body) {
+  margin: 0;
+  padding: 4px 2px 24px;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--magpie-fg, #222);
+}
+
+:where(h1) { font-size: 20px; margin: 0 0 4px; }
+:where(h2) { font-size: 15px; margin: 0 0 12px; }
+:where(h3) { font-size: 13px; margin: 14px 0 6px; }
+
+:where(.head) { margin-bottom: 14px; }
+:where(.sub) { margin: 0; opacity: 0.7; }
+
+:where(.card) {
+  border: 1px solid var(--magpie-border, #8885);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: var(--magpie-panel, transparent);
+  display: grid;
+  gap: 10px;
+}
+
+:where(label), :where(.srv-field) {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  margin: 0;
+}
+:where(label > span), :where(.srv-field > span) { font-weight: 600; }
+:where(label small), :where(small) { display: block; opacity: 0.7; font-size: 11px; line-height: 1.4; }
+
+:where(em) {
+  font-style: normal;
+  opacity: 0.65;
+  font-weight: 400;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: var(--magpie-panel, rgba(128, 128, 128, 0.15));
+  margin-left: 6px;
+}
+
+:where(input) {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 9px;
+  border: 1px solid var(--magpie-border, #8886);
+  border-radius: 6px;
+  background: var(--magpie-bg, transparent);
+  color: inherit;
+  font: inherit;
+}
+:where(input:focus) { outline: 2px solid var(--magpie-accent, #06c); outline-offset: 1px; }
+:where(input[type="checkbox"]) { width: auto; }
+
+/* 名称独占一行；高级设置里两项输入平分 */
+:where(.row) { display: flex; gap: 12px; align-items: center; }
+:where(.grow) { flex: 1; min-width: 0; }
+details .row > label.grow { width: 50%; }
+
+/* 启用 / 元工具模式 / 删除 单独成行，放在卡片底部，删除按钮靠右 */
+.target-row .opts-row {
+  display: flex;
+  gap: 8px 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--magpie-border, #8885);
+}
+.target-row .opts-row [data-act="del"] { margin-left: auto; }
+
+:where(.targets) { display: grid; gap: 12px; }
+:where(.target-row) {
+  border: 1px solid var(--magpie-border, #8885);
+  border-radius: 8px;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  background: var(--magpie-bg, transparent);
+}
+
+/* 启用 / 元工具模式：勾选框与文字同一行居中对齐 */
+.target-row label.check-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.target-row label.check-inline > span {
+  display: inline;
+  margin: 0;
+  font-weight: 400;
+}
+.target-row label.check-inline input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+  flex: none;
+}
+
+:where(details) { font-size: 13px; }
+:where(details > summary) { cursor: pointer; margin-bottom: 8px; opacity: 0.8; }
+
+:where(.actions) { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+#add {
+  padding: 9px 18px;
+  border-style: dashed;
+  background: transparent;
+  color: var(--magpie-accent, #06c);
+  font-size: 13px;
+}
+#add:hover { background: rgba(0, 102, 204, 0.1); }
+.actions + details { margin-top: 12px; }
+
+:where(button) {
+  padding: 7px 14px;
+  border: 1px solid var(--magpie-accent, #06c);
+  border-radius: 6px;
+  background: var(--magpie-accent, #06c);
+  color: var(--magpie-accent-fg, #fff);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+}
+:where(button.ghost) { background: transparent; color: var(--magpie-accent, #06c); }
+:where(button.link) { background: transparent; border: 0; padding: 0 4px; color: var(--magpie-accent, #06c); font-size: 12px; font-weight: 400; text-decoration: underline; }
+button.danger { background: transparent; color: #d33; border-color: #d337; }
+:where(button:disabled) { opacity: 0.6; cursor: default; }
+
+:where(.msg) { margin: 0; font-size: 13px; min-height: 1.2em; }
+:where(.msg.ok) { color: #1a8; }
+:where(.msg.err) { color: #d33; }
+
+:where(.note) { opacity: 0.7; font-size: 11px; line-height: 1.4; margin: 0; }
+
+:where(pre) {
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: var(--magpie-panel, rgba(128, 128, 128, 0.1));
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  margin: 0;
+}
+
+:where(ol) { margin: 0; padding-left: 20px; }
+:where(li) { margin-bottom: 5px; }
+
+:where(code) {
+  font-size: 12px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(128, 128, 128, 0.15);
+}
+
+/* 红色告警条 */
+.alert {
+  border: 1px solid #d33;
+  border-left: 4px solid #d33;
+  border-radius: 6px;
+  background: rgba(221, 51, 51, 0.1);
+  color: #c62828;
+  padding: 10px 12px;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+.alert[hidden] { display: none; }
+.alert strong { font-size: 13px; }
+.alert p { margin: 0; line-height: 1.5; }
+
+/* ---- MCP 服务多选下拉（与设置面板同款紧凑风格） ---- */
+.srv-field { margin-bottom: 6px; }
+.srv-picker { margin-bottom: 10px; }
+
+.srv-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid var(--magpie-border, #8886);
+  border-radius: 6px;
+  background: var(--magpie-bg, transparent);
+  color: inherit;
+  font-weight: 400;
+  text-align: left;
+}
+.srv-trigger.active { border-color: var(--magpie-accent, #06c); }
+.srv-summary { flex: 1; }
+.srv-caret { opacity: 0.6; transition: transform 0.15s; }
+.srv-trigger[aria-expanded="true"] .srv-caret { transform: rotate(180deg); }
+
+.srv-panel {
+  margin-top: 6px;
+  padding: 8px;
+  border: 1px solid var(--magpie-border, #8886);
+  border-radius: 6px;
+  background: var(--magpie-panel, transparent);
+}
+.srv-tools { display: flex; gap: 10px; margin-bottom: 6px; }
+.srv-list { max-height: 220px; overflow-y: auto; display: grid; gap: 1px; }
+.srv-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 4px 3px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.srv-item:hover { background: rgba(128, 128, 128, 0.12); }
+.srv-item input[type="checkbox"] { width: auto; margin: 0; }
+.srv-name { flex: 1; font-weight: 400; }
+.srv-id { font-family: monospace; opacity: 0.6; margin: 0; }
+.srv-count { opacity: 0.55; margin: 0; white-space: nowrap; }
+.srv-empty { margin: 4px 0 8px; font-size: 12px; opacity: 0.75; }
+.srv-custom { margin: 8px 0 0; }
+.srv-custom > span { font-size: 12px; opacity: 0.8; }

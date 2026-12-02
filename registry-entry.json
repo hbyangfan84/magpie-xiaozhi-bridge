@@ -1,0 +1,10 @@
+{
+  "package": "magpie-xiaozhi-bridge",
+  "name": "小智 MCP 桥接",
+  "kind": "page",
+  "icon": "https://raw.githubusercontent.com/hbyangfan84/magpie-xiaozhi-bridge/main/page/icon.svg",
+  "summary": {
+    "zh": "把 Magpie 资源库里的 MCP 服务器桥接到多个小智 AI 设备，支持每设备独立开关、服务白名单和元工具模式。",
+    "en": "Bridge Magpie library MCP servers to multiple XiaoZhi AI devices, with per-device toggles, server allowlists and meta-tool mode."
+  }
+}

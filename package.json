@@ -1,0 +1,51 @@
+{
+  "name": "magpie-xiaozhi-bridge",
+  "version": "0.5.5",
+  "description": "Forward MCP servers configured in Magpie to XiaoZhi AI devices",
+  "type": "module",
+  "main": "./index.ts",
+  "files": [
+    "index.ts",
+    "cli.ts",
+    "src",
+    "page",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "magpie",
+    "xiaozhi",
+    "mcp",
+    "plugin",
+    "bridge",
+    "opencode",
+    "opencode-plugin"
+  ],
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hbyangfan84/magpie-xiaozhi-bridge.git"
+  },
+  "magpie": {
+    "name": "小智 MCP 桥接",
+    "icon": "page/icon.svg",
+    "summary": {
+      "zh": "把 Magpie 资源库里的 MCP 服务器转发给小智设备使用",
+      "en": "Forward Magpie library MCP servers to XiaoZhi devices"
+    },
+    "maxConcurrency": 4,
+    "page": {
+      "title": "XiaoZhi Bridge",
+      "file": "page/index.html",
+      "icon": "page/icon.svg",
+      "titles": {
+        "zh": "小智 MCP 桥接",
+        "en": "XiaoZhi Bridge"
+      }
+    }
+  },
+  "scripts": {
+    "bridge": "bun run cli.ts",
+    "test": "bun test"
+  }
+}

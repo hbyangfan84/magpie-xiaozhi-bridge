@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小智 MCP 桥接</title>
+  <link rel="stylesheet" href="style.css?v=0.5.5">
+  <script src="_magpie/bridge.js"></script>
+  <script src="app.js?v=0.5.5" defer></script>
+</head>
+<body>
+  <header class="head">
+    <h1>小智 MCP 桥接</h1>
+    <p class="sub">把 Magpie 资源库里的 MCP 服务器转发给多个小智设备</p>
+  </header>
+
+  <section class="card">
+    <h2>小智接入目标</h2>
+    <div id="alert" class="alert" role="alert" hidden></div>
+    <p class="note">每个小智一条独立链路，可单独开关、单独设置开放的 MCP 服务；勾选「元工具模式」后，工具再多也不会超过小智的帧大小限制。</p>
+    <div id="cfg">
+      <div id="targets" class="targets"></div>
+      <div class="actions">
+        <button type="button" id="add" class="ghost">+ 添加小智</button>
+      </div>
+
+      <details>
+        <summary class="sub">高级设置：超时 / 重连</summary>
+        <div class="row">
+          <label class="grow">
+            <span>转发超时（毫秒）</span>
+            <input id="timeoutMs" type="number" min="1000" max="600000" step="1000" placeholder="120000">
+          </label>
+          <label class="grow">
+            <span>重连初始退避（毫秒）</span>
+            <input id="backoffMs" type="number" min="100" max="60000" step="100" placeholder="1000">
+          </label>
+        </div>
+        <p class="note">桥接在 Magpie 内部运行，自动走本机 MCP 路由，不需要填 Hub 地址和网关密钥。</p>
+      </details>
+
+      <div class="actions">
+        <button type="button" id="save">保存配置</button>
+      </div>
+      <p id="msg" class="msg" role="status"></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>运行状态</h2>
+    <p class="note">
+      桥接由 Magpie 插件宿主自动运行，无需启动额外进程。保存后约 2 秒应用，只重建改动过的目标；
+      页面运行在沙盒里，不能发起连接或测试。
+    </p>
+    <pre id="current">读取中…</pre>
+  </section>
+
+  <section class="card">
+    <h2>前置检查</h2>
+    <ol>
+      <li>资源库 → MCP → 打开「MCP 路由」（<code>magpie library mcp router on</code>）</li>
+      <li>每个小智填自己的 WS 端点；「开放的 MCP 服务」点开下拉勾选，选项自动来自资源库</li>
+      <li>保存后桥接自动连接，在小智控制台刷新工具列表，确认只出现已授权的工具</li>
+    </ol>
+  </section>
+</body>
+</html>
