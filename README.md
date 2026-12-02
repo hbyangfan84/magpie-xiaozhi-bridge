@@ -2,6 +2,10 @@
 
 把 **Magpie 资源库里配置的 MCP 服务器**转发给**多个小智 AI 设备**使用。
 
+> **源码**：https://github.com/hbyangfan84/magpie-xiaozhi-bridge
+> **文档**：https://usemagpie.ai/docs/zh/plugins · https://docs.xiaozhi.me/zh/mcp/quickstart.html
+> **许可**：GPL-3.0-or-later（详见 [LICENSE](LICENSE)）
+
 Magpie 自带 MCP 路由，会把资源库里的 MCP 服务器聚合到一个 Streamable HTTP 端点（`/mcp/magpie/hub`）。小智侧用 WebSocket 接收 MCP JSON-RPC 消息。这个插件就是两者之间的桥：
 
 ```
@@ -194,7 +198,7 @@ bun test
 本插件是 `magpie.page` 类型的页面插件（不是供应商插件），上架有三条路：
 
 1. **GitHub topic（最快）**：把项目推到公开 GitHub 仓库，在仓库 Settings → Topics 加 `magpie-plugin`。几分钟后会出现在「发现 → 非官方插件 · GitHub」，按 Star 排序，标注「没有人审阅过」。仓库根目录必须有 `package.json`，且 `page/`、`src/`、`index.ts` 等运行时文件都要提交进仓库（不能只提交构建产物）。图标取 `package.json` 的 `magpie.icon`。
-2. **npm + 分享链接**：`npm publish` 后，可用 `magpie://plugin?name=magpie-xiaozhi-bridge` 直接打开 Magpie 里的详情页。插件搜索按 `<关键词> opencode` 查询 npm，所以 `keywords` 里带了 `opencode` / `opencode-plugin`。
+2. **npm + 分享链接**：`npm publish` 后，可用 `magpie://plugin?name=magpie-xiaozhi-bridge` 直接打开 Magpie 里的详情页（从链接进入时详情页会显示源码链接）。插件搜索按 `<关键词> opencode` 查询 npm、只匹配包的 `name` / `keywords` / `description`，所以 `keywords` 里同时带了 `opencode` / `opencode-plugin` 和中文词 `小智` / `小智MCP` / `小智桥接` / `小智AI`，`description` 也写成中英双语，这样用 `xiaozhi` 或 `小智` 都能搜到。
 3. **推荐列表 / 官方社区包**：给 `magpie-community/plugins` 的 `registry.json` 提 PR 加一项（见 `registry-entry.json`），页面插件写 `"kind": "page"`，自己仓库发布的包**不要**写 `community: true`。magpie 最多每 6 小时拉一次列表。若要成为自动更新的官方社区包，则放进 `packages/<name>`、包名改为 `@magpie-community/page-xiaozhi-bridge`，推送版本号到 main 即发布。
 
 发布前检查包名是否已被占用：`npm view magpie-xiaozhi-bridge`，被占就换 scope 名（如 `@<you>/magpie-xiaozhi-bridge`）。
